@@ -1,0 +1,123 @@
+ALGORADEX MEMBER  |  FLUTTER MOBILE APP  |  ANTIGRAVITY MASTER PROMPT
+
+Act as the lead Flutter engineer, mobile product designer and QA engineer. Build the complete Algoradex Member mobile app for Android and iOS in this workspace. Work through implementation, tests and available builds. Deliver working source code. Continue after your plan.
+
+01   Project boundaries
+
+Find the supplied algoradex-member-main folder using src/App.tsx and src/pages/_authenticated as identifiers. If supplied as a ZIP, extract it into an isolated reference directory. Treat the entire existing project as read-only. Create a separate sibling project named algoradex_member_mobile. If it already contains work, inspect and preserve it. Run Flutter commands only in the new project or its parent when scaffolding.
+
+Use Flutter and Dart with native Flutter screens. For a new project run flutter create --platforms=android,ios algoradex_member_mobile from the reference folder’s parent directory. Generate only Android and iOS platform folders. Exclude Flutter Web, desktop, PWA, WebView wrappers, public website pages, landing pages, calculators, SEO, ads, admin and staff features. Never expose an admin route, menu, action or deep link, even for an account with extra roles. Keep member registration and account recovery. Launch into session restoration, then Login or the member Dashboard.
+
+02   Reuse the existing Supabase project exactly
+
+Use the same user accounts, Supabase Auth, tables, data, storage, RPCs, Edge Functions, Realtime subscriptions, policies and business logic already used by the member portal.
+
+- Zero database or backend changes. Do not create a database, duplicate data, create a local business database, add columns, change tables, run SQL, generate or apply migrations, deploy functions, seed, reset, change policies, grants, triggers, jobs, buckets, Auth redirects or dashboard settings. Do not edit the original app, .env files or deployment configuration. Do not run source project scripts.
+- During implementation and testing, make no live mutations, registrations, test deposits, KYC uploads, password resets, transfers or blockchain transactions. Use isolated test doubles for automated tests. Ship real integrations with no demo accounts or fabricated records.
+- At runtime, allow only existing member operations initiated by that member, subject to current server permissions. Never directly credit, debit or update wallets, modify ledger entries, grant points, approve KYC or withdrawals, calculate payouts, set roles or change account restrictions.
+- Use supabase_flutter with the original VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY values mapped privately to SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. Use a gitignored config.local.json file for Dart defines and a placeholder-only config.example.json. Never copy the entire source .env, print credentials or include service-role keys, database passwords, admin tokens, private keys or wallet seed phrases. Keep session persistence in OS-protected storage.
+- Inspect src/integrations/supabase/{client,types}.ts, src/lib/{auth.tsx,queries.ts,notifications.ts,countries.ts,image-compress.ts,withdrawal-preview.ts,web3.tsx}, src/components/{AppSidebar,AppHeader,ConnectWalletButton,OfferModal,BotDashboard}.tsx, src/hooks/useLiveCrypto.ts, src/pages and supabase/functions/verify-deposit/index.ts. SQL files are read-only contract references. Never assume every archived migration is deployed.
+- Before coding, map each route to its actual query, payload, auth condition, validation, result and refresh behavior in docs/member-parity.md. Continue immediately into implementation. If a contract is missing or denied, keep the affected action unavailable with a useful explanation, document the precise blocker and finish the other flows. Never invent an endpoint, bypass RLS or repair the server.
+
+03   Premium corporate design
+
+Use the actual src/assets/logo.jpg, preserving its proportions, lettering and colors. Give the complete logo a quiet light surface on sign-in and splash. Use a compact Algoradex wordmark in the app bar. Avoid squeezing the complete logo into a small avatar.
+
+Use deep navy #0B1933, ink #101B30, teal #00776F, off-white #F4F7FB and white surfaces. Reserve bright mint #39DBA5 for details on dark backgrounds. Support light, dark and system themes. Use Inter or a comparable bundled typeface, tabular numerals for amounts, 28–34 sp primary balances, 20–24 sp headings and 14–16 sp body text. Apply an 8 dp spacing scale, 20 dp page margins, 16 dp corner radii, subtle borders and consistent line icons. Avoid neon effects, excessive gradients, noisy backgrounds and decorative stock charts.
+
+Build five bottom tabs with preserved scroll position and independent navigation stacks.
+
+  Home       Dashboard, notification bell, wallet connection, check-in
+  Wallet     Balance, deposit, withdraw, transfer and Buy Token
+  Invest     Active plans, My Investments and Trading Bot
+  Activity   Transactions, filters, search and transaction details
+  More       Profile, KYC, Refer, Teams, Check-In, Support, White Paper,
+             Notifications, theme, Change Password and Sign Out
+
+Home should open with a personal greeting, unread badge and a single navy balance card with a hide/show control. Put Deposit, Withdraw and Transfer directly beneath it. Follow with a compact earnings chart, investment and income summary, ADEX holdings, rewards and recent activity. Use clear hierarchy and progressive disclosure. Convert desktop tables to readable rows and tap-through details.
+
+Use short 180–250 ms transitions, reduced-motion support, safe areas, keyboard-aware forms, 48 dp touch targets, accessible labels, strong contrast and large-text support. Handle long names, addresses and large balances. Show distinct loading, empty, offline, denied, pending, error and retry states. Never show a failed balance request as a zero balance.
+
+04   Identity and authorization
+
+Match login.tsx, register.tsx, forgot-password.tsx, reset-password.tsx and _authenticated/layout.tsx. Implement email/password login, show/hide password, validation, email confirmation when needed, session refresh, recovery, sign-out and guarded routes.
+
+Registration uses full name, email, password, country, dial code, mobile number and optional sponsor code. Follow the country rules, default IN, 8–72 character registration password, and prefill from ref. Pass signUp metadata using full_name, country as the country name, phone as dial code plus a space and number, and sponsor_code as uppercase or null. Let the existing backend provision the account.
+
+Handle already-authorized recovery and confirmation links on cold start and resume. Only allow password reset after a valid recovery event. If mobile redirects are unavailable, retain the existing approved recovery route via the system browser and explain how to return to sign-in. Never change hosted configuration or create a web page.
+
+Load profiles by id equal to the authenticated user ID and wallets by user_id. Check is_blocked and blocked_reason on login, restoration, resume and before sensitive actions. Blocked users see the reason, existing support instructions and sign-out only. If account access cannot be verified, show retry and keep protected actions locked. Clear member state, cached documents, realtime channels and wallet connection on logout or account switch.
+
+05   Required member screens and contracts
+
+Implement every route below as native Flutter UI. The original authenticated page with the same route name is the behavior reference.
+
+01 /dashboard
+Read profiles, wallets, investments, transactions, settings and offers. Show balance, total_profit, total_referral, total_level, total deposits and withdrawals, investment amount sum, checkin_points and token_balance with configured ADEX valuation. Reproduce the 14-day UTC earnings and deposits chart using actual transaction categories from dashboard.tsx. Keep reward points separate from money. Respect the active offer dates, target_page of dashboard or all, and sort_order. Show a dismissible offer with a safe member destination. Omit unsupported reserve claims and dead buttons.
+
+02 /profile and 03 /change-password
+Show member code, email, referral code, full name, phone and linked wallet as read-only. Edit only username and update the timestamp on the current profile. For password change, verify the current password with the signed-in email, validate the new password and confirmation, and use the existing Auth update flow.
+
+04 /kyc
+Use the member's kyc row and existing private kyc-docs bucket. Support Aadhaar Card, Passport, National ID and Driving License. Require legal name, document number and both sides. Aadhaar requires exactly 12 digits. Allow camera or gallery, preview and replacement. Accept images up to 5 MiB each and target 300 KiB JPEG while preserving readability. Upload to <uid>/front-<timestamp>.jpg and <uid>/back-<timestamp>.jpg. Store paths in doc_front_url and doc_back_url, use temporary signed previews, and retain unchanged paths on resubmission. Upsert only the allowed member fields with pending status. Never expose public URLs, log document details or change reject_count. Lock pending and approved submissions. Permit corrections after rejection while attempts remain. Respect the three-rejection lock and profile block.
+
+05 /wallet and 06 /transactions
+Show wallet balance and recent transactions, newest first. Implement full activity with type filters, search, filtered count and totals by unit, signed amounts, date, display ID and applicable references from meta. Keep level income precision at five decimal places and ADEX holdings at four. Handle unknown transaction types gracefully. Use efficient pagination without presenting partial totals as lifetime totals.
+
+07 /deposit
+Integrate a compatible Flutter Reown/WalletConnect client. Follow the existing wallet binding contract. Show linked versus connected state, reconnect and disconnect. Ask for confirmation before first binding. Update only the current member's unbound profiles.wallet_address, handle duplicate errors and re-read the profile. Never overwrite an existing binding. Compare EVM addresses case-insensitively. Disconnect and explain mismatches. Disconnecting must preserve the binding.
+
+Use only the original BEP20 USDT transfer on BNB Smart Chain, chain ID 56, with 18 token decimals. Read the active token and payment addresses from deposit.tsx and compare them with verify-deposit/index.ts. Ignore commented addresses. Disable sending if the addresses or network cannot be verified. Do not substitute a wallet or token. Preserve the member form minimum of 10 USDT. The archived verifier has an amount threshold of 1 USDT, which does not lower the mobile form minimum. Document the discrepancy without changing either source.
+
+Show amount, network, full destination and connected sender before requesting external wallet approval. Freeze the reviewed values. Wait for a successful chain receipt, then invoke the existing authenticated verify-deposit function with {tx_hash, screenshot_url} where screenshot_url is optional and nullable. Do not insert deposits or credit funds directly. Distinguish wallet cancellation, broadcast, awaiting confirmation, verification pending, verified and failed. Retain the pending hash securely per user across app restarts. Reconcile duplicate or uncertain responses against that user's deposit history, wallet and transactions. A verification retry must never send another payment. Show history, display ID, status and a validated BscScan transaction link.
+
+08 /withdrawal
+Require approved KYC, a prior positive deposit transaction, sufficient available balance, the connected matching bound wallet and no outstanding pending withdrawal. Keep the payout address read-only. Mirror withdrawal-preview.ts with a minimum of 10 and a 10% fee preview rounded to two decimals. Label the net receipt as an estimate. Respect server decisions. After review, insert only {user_id, amount, address} into withdrawals. Show request status, history and tx_hash when available. Never mark a request paid locally.
+
+09 /fund-transfer
+Use lookup_member({_recipient}) with debounced member-code entry. Ignore stale responses. Confirm the returned member name and code, prevent self-transfer, check balance and apply the form minimum of 1 and any higher existing configured minimum. Limit note to 140 characters. Call transfer_funds({_recipient, _amount, _note}) with a trimmed optional note. Use list_my_transfers() for sent and received totals, direction, counterparties, notes and display IDs. Never perform separate wallet updates.
+
+10 /investment
+Read active investment_types. Show plan names, minimum and maximum, rate, duration_days, payout_interval_days and principal_locked. Describe actual payout intervals. Review amount and balance before submitting. Preserve the original investments insert payload {user_id, type_id, amount, daily_roi_pct: 0, duration_days: 0}. The existing trigger supplies plan terms. Never run payout jobs. Show My Investments with plan, display ID, start date, amount, rate, interval, profit and status.
+
+11 /buy-token
+Read the token_price_usd key from settings via its existing key/value mapping. Show ADEX holdings, positive quantity with 0.0001 increments, cost, balance and confirmation. Recheck the price before submitting and request renewed confirmation if it changed. Disable purchase when the price is unavailable. Call buy_tokens({_tokens}) and show returned details and token_purchases history.
+
+12 /check-in
+Use daily_checkins, wallet streak and point fields, settings keys checkin_day1 through checkin_day7, and claim_daily_checkin(). Match the seven-day UTC cycle, claimed state, next reward and history. Display the actual returned reward as points. Never claim automatically.
+
+13 /refer and 14 /teams
+Use profiles.referral_code, the existing registration origin with /register?ref=<encoded-code>, native copy/share, direct referrals, referral_income transactions and configured level percentages. Use get_downline({_user_id}) only for the current user. Show levels 1, 2 and 3, counts, authorized names, member codes and join dates. Never query all profiles to construct the team.
+
+15 /notifications
+Use the existing notifications table and member-filtered Realtime subscription. Implement unread badge, All/Unread, category filters, mark one or all read and an explicit confirmation before clearing only this member's notifications. Allow only known member routes from links. Refresh on resume and support manual refresh if Realtime is unavailable.
+
+16 /support
+List the member's support_tickets with status. Create a ticket with subject, then the initial support_messages entry. Load messages for an owned ticket in chronological order. Support replies according to current permissions. If the first message fails after ticket creation, recover using the existing ticket ID.
+
+17 /trading-bot
+Reproduce the member market dashboard using the public Binance klines and 24-hour ticker requests already present in useLiveCrypto.ts. Support BTC, ETH, SOL and BNB against USDT, 1m, 30m and 1h candles, timestamps and unavailable states. Pause polling when hidden. Clearly label the original fixed BTC order book and fee exercise as educational examples. Do not add live trade execution, simulated profits or guaranteed-return claims.
+
+Member resource
+Provide the existing White Paper from public/whitepaper.pdf through the More tab using a native PDF viewer or OS document viewer. Keep it inside the signed-in member experience. Do not build the public White Paper website.
+
+06   Engineering and verification
+
+Use a feature-first project with shared theme, reusable widgets, typed Dart models, repositories, Riverpod state management and go_router guards. Use compatible stable dependencies and retain pubspec.lock in the new project. Isolate Supabase, wallet and market clients behind testable interfaces. Select only required fields, scope personal records by the authenticated user and preserve server authorization. Use precise decimal arithmetic for money and integer base units for blockchain values.
+
+For every money action, validate, present a review screen, require explicit confirmation, disable repeat submission, handle timeouts without automatic replay, then refresh affected balances, histories and dashboard values. Never queue financial operations offline. Do not display success on an ambiguous response. Avoid logging sensitive payloads.
+
+Write unit, widget and integration-style tests with isolated fixtures. Cover authentication and recovery, blocked users, account switching, member-only links, KYC size and retry limits, daily UTC boundaries, fee rounding, transfer validation, stale token prices, invalid networks, wallet mismatch, duplicate taps, pending deposit recovery and denied requests. Verify small phones, large phones, large text, both themes, keyboard handling and system back navigation.
+
+Run the following where supported and fix issues in the mobile project.
+
+  flutter doctor -v
+  flutter pub get
+  dart format lib test
+  flutter analyze
+  flutter test
+  flutter build apk --debug --dart-define-from-file=config.local.json
+
+Build a release APK and AAB when genuine release configuration and signing are available. Never substitute debug signing for a production release. On macOS with Xcode, also validate the iOS build without signing. Supply the local Dart defines to build commands without printing their values. Never publish or deploy anything.
+
+Deliver the complete Flutter project, README with beginner-friendly Windows PowerShell setup and run commands, safe configuration example, Android and iOS build instructions, route-to-backend mapping, test results and actual artifact paths. Include screenshots from available emulators using synthetic test data only. For missing SDKs, signing, redirects or wallet configuration, state exactly what could not be verified. Report implemented, tested and blocked items separately. Verify that the original project remained unchanged and that no database or backend changes were made. Finish all independent work before reporting.

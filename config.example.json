@@ -1,0 +1,8 @@
+{
+  "SUPABASE_URL": "https://your-project-ref.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "your-supabase-publishable-key",
+  "REOWN_PROJECT_ID": "your-reown-project-id",
+  "MEMBER_PORTAL_ORIGIN": "https://www.algoradex.com",
+  "APP_DEEP_LINK_SCHEME": "algoradex",
+  "APP_DEEP_LINK_HOST": "app.algoradex.com"
+}
